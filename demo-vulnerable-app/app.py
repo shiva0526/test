@@ -1,9 +1,10 @@
 import os
 
 # SQL Injection Vulnerability
-def get_user(user_id):
-    query = "SELECT * FROM users WHERE id = " + user_id
-    return query
+def login(username, password):
+    sql = "SELECT * FROM users WHERE username = %s AND password = %s"
+    params = (username, password)
+    return execute_query(sql, params)
 
 # Command Injection Vulnerability
 def ping_host(host):
