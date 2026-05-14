@@ -1,1 +1,2 @@
-# No external dependencies required
+# External dependencies required
+flask==3.0.3
