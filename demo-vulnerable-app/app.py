@@ -16,27 +16,10 @@ def get_db():
     db.row_factory = sqlite3.Row
     return db
 
-def init_db():
-    db = get_db()
-    # Check if users table already exists
-    table_exists = db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='users'").fetchone()
-    if not table_exists:
-        db.execute("""
-            CREATE TABLE users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                username TEXT NOT NULL,
-                password TEXT NOT NULL,
-                email TEXT,
-                role TEXT DEFAULT 'user'
-            )
-        """)
-        db.execute("INSERT INTO users (username, password, email, role) VALUES ('admin', 'Admin@2026', 'admin@securecorp.io', 'administrator')")
-        db.execute("INSERT INTO users (username, password, email, role) VALUES ('shiva', 'Shiva@123', 'shiva.kumar@securecorp.io', 'developer')")
-        db.execute("INSERT INTO users (username, password, email, role) VALUES ('john.doe', 'John#2026', 'john.doe@securecorp.io', 'analyst')")
-        db.execute("INSERT INTO users (username, password, email, role) VALUES ('sarah.connor', 'Sarah!99', 'sarah.connor@securecorp.io', 'manager')")
-        db.execute("INSERT INTO users (username, password, email, role) VALUES ('guest', 'guest123', 'guest@securecorp.io', 'viewer')")
-        db.commit()
-    return db
+def login(username, password):
+    sql_query = "SELECT * FROM users WHERE username = %s AND password = %s"
+    parameters = (username, password)
+    return execute_query(sql_query, parameters)
 
 # Global DB connection (for demo purposes)
 DB = init_db()
